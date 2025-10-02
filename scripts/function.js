@@ -158,4 +158,66 @@ const step3 = modulo5(step2);
 
 console.log("STEP3", step3);
 
-modulo5(aggiugici10(elevaAlQuadrato(4)));
+// modulo5(aggiugici10(elevaAlQuadrato(4))); //EXTREME
+
+//n esercizi sulle funzioni
+
+//a) data una stringa, dovete creare una funzione che ne ritagli i primi 3 caratteri,
+// li metta in maiuscolo e li stampi in console.
+
+const functionA = function (str) {
+  let ritaglio = str.slice(0, 3);
+  ritaglio = ritaglio.toUpperCase();
+  console.log(ritaglio);
+};
+functionA("raul");
+
+//b) crea una funzione che riceva due numeri come parametri,
+//la funzione deve farne la somma, e verificarne il modulo con il numero3.
+//Se questo modulo è 0 la funzione deve ritornare TRUE, altrimenti FALSE
+
+const functionB = function (num1, num2) {
+  let risultato = num1 + num2;
+  risultato = risultato % 3;
+  if (risultato === 0) {
+    return true;
+  } else {
+    return false;
+  }
+};
+functionB(6, 7);
+functionB(30, 9);
+console.log(30, 9);
+
+//c) Scrivi una funzione che calcoli un nr. casuale tra 1 e 20, se è > di 10 ritorna la strimga testa
+// altrimenti croce.
+const testaOCroce = function () {
+  const randomNumber = Math.ceil(Math.random() * 20); // 0.00000000002 - 19.99999999999
+  if (randomNumber > 10) {
+    return "testa";
+  } else {
+    return "croce";
+  }
+};
+console.log("Lancio una moneta: è uscito", testaOCroce());
+
+//d)
+
+const transformString = function (s) {
+  //prendo la prima lettera della stringa e la trasformo in maiuscolo
+  const first = s.charAt(0).toUpperCase(); // con la stringa 'epicode' tornerebbe 'E'
+  const last = s.charAt(s.length - 1).toUpperCase();
+  console.log("FIRST", first);
+  console.log("LAST", last);
+  const inside = s.slice(1, -1); // 'picod
+  if (s.length === 1) {
+    finalString = first;
+  } else {
+    finalString = first + inside + last;
+  }
+  console.log(finalString); // verifico in console il result
+  return finalString;
+};
+transformString("epicode");
+transformString("ciao mi chiamo stefano");
+transformString("c");
